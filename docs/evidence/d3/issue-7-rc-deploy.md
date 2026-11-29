@@ -3,7 +3,7 @@
 **Branch:** `docs/d3-uat-defects`
 **Source commit:** `3bb7830c44785841ee490dd0eb10a6431cd82d69` (`d3-staging`, merge of PR #144)
 **Deployment date:** 28 November 2026 (Thailand time)
-**Status:** **RC DEPLOYED AND SMOKE-TESTED — independent UAT remains NOT RUN**
+**Status:** **RC DEPLOYED, SMOKE-TESTED, AND VERIFIED BY INTERNAL UAT PLUS INDEPENDENT PARTNER RETEST**
 
 ## Isolation and environment
 
@@ -86,7 +86,7 @@ The provision plan is retained in [rc-cloud-shell-provisioning.md](rc-cloud-shel
 
 **UAT-01 result: PASS.** UAT-02 through UAT-11 are recorded below.
 
-### UAT-02 to UAT-11 — Independent browser UAT
+### UAT-02 to UAT-11 — Internal browser UAT and partner retest
 
 - **Tester:** Antigravity browser subagent acting for Kulchaya
 - **Date:** 28 November 2026 (Asia/Bangkok)
@@ -109,3 +109,15 @@ The provision plan is retained in [rc-cloud-shell-provisioning.md](rc-cloud-shel
 | UAT-11 | PASS | Invalid target/date values returned HTTP 400 with safe messages; the form remained usable. |
 
 **UAT-02 to UAT-11 result: PASS.** No new defect was found. The earlier run against `habit-tracker-tn5ktplddq-as.a.run.app` was not used as RC evidence because that origin is the Lab 5 production service, not this RC.
+
+### Independent partner retest
+
+- **Tester:** Chayanit (partner reviewer; separate from the Kulchaya UAT execution)
+- **Date/time:** 29 November 2026, 18:30 ICT
+- **Assessed version:** `release/v1.0.0`, commit `4967cd80eaa6271136ce4313a74e872e9434ec2b`
+- **Scope:** UAT-01 through UAT-11, using the same expected outcomes and redacted evidence requirements
+- **Result:** 11/11 PASS; 0 failed, 0 blocked, 0 not run; no new defect reported
+
+### External tester supplemental verification
+
+External tester verification is planned as supplemental evidence. It is not claimed as executed or passed in this record. After execution, add the tester name(s), date/time, assessed version, UAT IDs, expected/actual results and redacted screenshots or command output. The current 11/11 result is based on Kulchaya's internal UAT and Chayanit's independent partner retest.

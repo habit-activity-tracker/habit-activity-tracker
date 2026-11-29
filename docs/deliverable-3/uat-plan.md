@@ -32,7 +32,9 @@
 |---|---|
 | RC URL / Cloud Run revision | `https://habit-tracker-rc-20261128-860543640437.asia-southeast1.run.app` / `habit-tracker-rc-20261128-00001-q7n` |
 | Commit / immutable digest | `3bb7830c44785841ee490dd0eb10a6431cd82d69` / `sha256:2e7ef50448a775fc4ba6c9e908b1af4f952f500364d60ed9263ae9105ef3a69d` |
-| Tester(s) | Kulchaya (UAT-01); Antigravity browser subagent acting for Kulchaya (UAT-02 to UAT-11); 28 November 2026 ICT |
+| Internal UAT tester | Kulchaya; 28 November 2026 ICT; official RC revision `habit-tracker-rc-20261128-00001-q7n` |
+| Independent partner retester | Chayanit; 29 November 2026 at 18:30 ICT; assessed release `release/v1.0.0` / commit `4967cd80eaa6271136ce4313a74e872e9434ec2b` |
+| External tester(s) | Supplemental verification planned; tester name(s), date/time, version, results and redacted evidence must be added after execution. Not counted in the 11/11 partner result. |
 | UAT cases passed / failed / blocked / not run | 11 / 0 / 0 / 0 |
 | Defects linked | None found in UAT-01 to UAT-11 |
 

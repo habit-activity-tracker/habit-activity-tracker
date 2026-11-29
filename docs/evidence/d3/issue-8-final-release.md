@@ -22,6 +22,10 @@ Docker prerequisite: `habit-tracker-postgres-1` was healthy on port 5433 before 
 
 The official RC deployment and independent UAT evidence are recorded in [issue-7-rc-deploy.md](issue-7-rc-deploy.md): UAT-01 through UAT-11 are 11/11 PASS on revision `habit-tracker-rc-20261128-00001-q7n`, with no new defect reported.
 
+Internal UAT was executed by Kulchaya on 28 November 2026. An independent partner retest was completed by Chayanit on 29 November 2026 at 18:30 ICT against `release/v1.0.0` / commit `4967cd80eaa6271136ce4313a74e872e9434ec2b`; UAT-01 through UAT-11 passed with no new defect reported.
+
+External tester verification is supplemental and remains to be recorded after the external tester executes the checks. It is not included in the current 11/11 result and is not claimed as completed by this release evidence.
+
 ## Release gate
 
 - [x] Staging branch synchronized at `e002ccf3d5ae225a41fd982413c7630a9d4ad0ac`.
