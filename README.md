@@ -1,6 +1,18 @@
 # Habit & Activity Tracker
 
-Sprint 1 implementation for the CPE334 Habit and Activity Tracking System. The selected context is study habits (Theme 8). Participants create personal total-period goals, record one valid activity per goal/day, and review private progress/history. Program Managers maintain the shared activity-template catalog but cannot access participant goals, records, progress, or history.
+The completed CPE334 Habit and Activity Tracking System for study habits (Theme 8). The released product includes the Sprint 1–3 baseline: participant goals and records, progress/history, goal revisions, access control, reminder schedules and the approved maintenance changes.
+
+## Current release
+
+- Release tag: `release/v1.0.0`
+- Release commit: `4967cd80eaa6271136ce4313a74e872e9434ec2b`
+- Final release PR: #148
+- RC verification URL: `https://habit-tracker-rc-20261128-860543640437.asia-southeast1.run.app`
+- RC revision: `habit-tracker-rc-20261128-00001-q7n`
+- RC image digest: `sha256:2e7ef50448a775fc4ba6c9e908b1af4f952f500364d60ed9263ae9105ef3a69d`
+- External UAT: Team EN-011, UAT-01–UAT-11 passed 11/11 on 3 December 2026; no defect reported.
+
+The RC URL above is the assessed deployment endpoint. Use synthetic accounts only and never publish passwords, cookies or tokens.
 
 ## Prerequisites
 
@@ -33,7 +45,7 @@ docker compose exec -T postgres sh -c "psql -U habit -d habit_tracker -tAc \"SEL
 
 `DATABASE_URL` identifies the development database and `TEST_DATABASE_URL` identifies the isolated database erased by the migration smoke test. Never point the test URL to data you need. Required application variables are `SESSION_SECRET`, `DATABASE_URL`, `SESSION_TTL`, `APP_TIMEZONE`, and `SEED_DEMO_PASSWORD`; startup fails fast if they are absent or invalid.
 
-## Sprint 1 authentication
+## Authentication and access
 
 The seeded users are `pm1@example.com`, `alice@example.com`, and `bob@example.com`; all use
 the configured `SEED_DEMO_PASSWORD`. Authentication uses server-side sessions with hashed
@@ -43,7 +55,7 @@ current-user endpoint is available at both `/api/auth/me` and the baseline-compa
 Registration, password reset, rate limiting, and CSRF tokens beyond the SameSite cookie policy
 are outside the S1-04 scope and remain known limitations.
 
-## Sprint 1 demo sequence
+## Local demo sequence
 
 Use a local seeded database only. Do not publish the configured `SEED_DEMO_PASSWORD`; each seeded account uses the password from the local `.env` file.
 
@@ -64,7 +76,7 @@ Use a local seeded database only. Do not publish the configured `SEED_DEMO_PASSW
 8. Verify the forbidden operation: while signed in as Alice, no template edit control is shown. If the API is called directly, `PATCH /api/templates/:id` returns `403 ROLE_FORBIDDEN` and the template is unchanged.
 9. Log out and confirm the session is cleared.
 
-The manager and participant histories remain private. F-11/FR-16 is still the Sprint 3 reminder/schedule placeholder; Sprint 1 sends no notifications.
+The manager and participant histories remain private. Reminder schedules are stored and listed with a calculated future occurrence in `APP_TIMEZONE`; the current scope does not dispatch notifications.
 
 ## Run and verify
 
@@ -72,7 +84,8 @@ The manager and participant histories remain private. F-11/FR-16 is still the Sp
 npm run dev
 npm --workspace web run dev
 npm run build
-npm test
+npm run test:unit
+npm run test:api
 npm run test:e2e # first run: npx playwright install
 ```
 

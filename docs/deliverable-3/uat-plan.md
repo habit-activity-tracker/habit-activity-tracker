@@ -1,6 +1,7 @@
 # Delivery 3 — Independent UAT plan
 
-**Audience:** Kulchaya's independent testers.
+**Audience:** Internal, partner and external independent testers.
+
 **Candidate:** `https://habit-tracker-rc-20261128-860543640437.asia-southeast1.run.app`; revision `habit-tracker-rc-20261128-00001-q7n`; commit `3bb7830c44785841ee490dd0eb10a6431cd82d69`; image `sha256:2e7ef50448a775fc4ba6c9e908b1af4f952f500364d60ed9263ae9105ef3a69d`.
 **Safety:** use only supplied RC test accounts/data. Do not use production accounts, secrets, cookies, connection strings, or real personal data. Record a result only after executing the stated check.
 
@@ -32,8 +33,12 @@
 |---|---|
 | RC URL / Cloud Run revision | `https://habit-tracker-rc-20261128-860543640437.asia-southeast1.run.app` / `habit-tracker-rc-20261128-00001-q7n` |
 | Commit / immutable digest | `3bb7830c44785841ee490dd0eb10a6431cd82d69` / `sha256:2e7ef50448a775fc4ba6c9e908b1af4f952f500364d60ed9263ae9105ef3a69d` |
-| Tester(s) | Kulchaya (UAT-01); Antigravity browser subagent acting for Kulchaya (UAT-02 to UAT-11); 28 November 2026 ICT |
+| Internal UAT tester | Kulchaya; 28 November 2026 ICT; official RC revision `habit-tracker-rc-20261128-00001-q7n` |
+| Independent partner retester | Chayanit; 29 November 2026 at 18:30 ICT; assessed release `release/v1.0.0` / commit `4967cd80eaa6271136ce4313a74e872e9434ec2b` |
+| External tester | Pattarawadee Thanapoomthakul (`@KaiDaoMuKrobb`), Team EN-011 (ExpenseFlow); Chromium/Playwright on Windows 11; 3 December 2026, 15:23–17:09 ICT |
 | UAT cases passed / failed / blocked / not run | 11 / 0 / 0 / 0 |
 | Defects linked | None found in UAT-01 to UAT-11 |
+
+External UAT report: v2, tested on the RC URL above with synthetic accounts only. The external tester independently confirmed UAT-01 through UAT-11 PASS, with no passwords, cookies, access tokens or session secrets included in the report or screenshots.
 
 The RC evidence record is `docs/evidence/d3/issue-7-rc-deploy.md`; technical-debt decisions are in `technical-debt.md`. Testers must not infer a result from automated evidence or from this plan.
