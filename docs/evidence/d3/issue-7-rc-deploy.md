@@ -3,7 +3,7 @@
 **Branch:** `docs/d3-uat-defects`
 **Source commit:** `3bb7830c44785841ee490dd0eb10a6431cd82d69` (`d3-staging`, merge of PR #144)
 **Deployment date:** 28 November 2026 (Thailand time)
-**Status:** **RC DEPLOYED, SMOKE-TESTED, AND VERIFIED BY INTERNAL UAT PLUS INDEPENDENT PARTNER RETEST**
+**Status:** **RC DEPLOYED, SMOKE-TESTED, AND VERIFIED BY INTERNAL, PARTNER, AND EXTERNAL UAT**
 
 ## Isolation and environment
 
@@ -118,6 +118,14 @@ The provision plan is retained in [rc-cloud-shell-provisioning.md](rc-cloud-shel
 - **Scope:** UAT-01 through UAT-11, using the same expected outcomes and redacted evidence requirements
 - **Result:** 11/11 PASS; 0 failed, 0 blocked, 0 not run; no new defect reported
 
-### External tester supplemental verification
+### External tester verification
 
-External tester verification is planned as supplemental evidence. It is not claimed as executed or passed in this record. After execution, add the tester name(s), date/time, assessed version, UAT IDs, expected/actual results and redacted screenshots or command output. The current 11/11 result is based on Kulchaya's internal UAT and Chayanit's independent partner retest.
+- **Tester:** Pattarawadee Thanapoomthakul (`@KaiDaoMuKrobb`), Team EN-011 (ExpenseFlow)
+- **Date/time:** 3 December 2026, 15:23–17:09 ICT
+- **Browser/device:** Chromium with Playwright 1.48.1 on Windows 11
+- **Assessed application:** Habit Tracker v1.0.0, `release/v1.0.0`; RC URL and revision above
+- **Scope:** UAT-01 through UAT-11 using `pm1@example.com`, `alice@example.com` and `bob@example.com` synthetic accounts
+- **Result:** 11/11 PASS; 0 failed, 0 blocked, 0 not run; no defect reported
+- **Evidence:** External UAT Results report v2 and sanitized Figures 1–16
+
+The external report contains no passwords, cookies, access tokens or session secrets.
